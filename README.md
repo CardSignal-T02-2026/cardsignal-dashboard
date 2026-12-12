@@ -7,7 +7,7 @@ The dashboard displays confirmed blocked-card alerts, five-minute transaction tr
 
 ## Project Task
 
-- Task: T15 - Build the results dashboard
+- Task: Build the results dashboard
 - Jira: KAN-16
 - Analysis type: Historical replay analytics
 - Data source: Verified Spark SQL exports and Bloom filter benchmark results
