@@ -15,7 +15,6 @@ CardSignal visualizes historical transaction activity, confirmed blocked-card al
 
 The dashboard combines a professional fintech interface with verified analytical results from the underlying Scala and Spark SQL pipeline.
 
-- Jira issue: KAN-16
 - Analysis type: Historical replay analytics
 - Data source: Verified Spark SQL exports and Bloom filter benchmark results
 - Deployment: Netlify
