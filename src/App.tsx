@@ -13,9 +13,9 @@ import {
 
 const NAV_ITEMS: Array<{ id: SectionId; label: string; title: string }> = [
   { id: 'overview', label: 'Overview', title: 'Historical Replay Overview' },
-  { id: 'activity', label: 'Transaction Activity', title: 'UTC Transaction & Alert Activity' },
-  { id: 'alerts', label: 'Confirmed Alerts', title: 'Confirmed Blocked-Card Alerts' },
-  { id: 'benchmark', label: 'Bloom Benchmark', title: 'Bloom Filter vs Exact Lookup Benchmark' },
+  { id: 'activity', label: 'Activity', title: 'UTC Transaction & Alert Activity' },
+  { id: 'alerts', label: 'Alerts', title: 'Confirmed Blocked-Card Alerts' },
+  { id: 'benchmark', label: 'Benchmark', title: 'Bloom Filter vs Exact Lookup Benchmark' },
 ];
 
 function getSectionFromHash(): SectionId {
@@ -59,6 +59,13 @@ export default function App() {
     }
   }
 
+  function handleDataSources() {
+    handleNavigate('overview');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.getElementById('data-sources')?.scrollIntoView({ block: 'start' });
+    }));
+  }
+
   function handleTriggerUpload() {
     fileInputRef.current?.click();
   }
@@ -96,7 +103,7 @@ export default function App() {
             className="brand-wordmark"
             onClick={() => handleNavigate('overview')}
           >
-            Card<span>Signal</span>
+            <svg className="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 22 9 12M14 27 20 5M23 23 27 10" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></svg><span className="brand-name">Card<span>Signal</span></span>
           </button>
 
           <nav className="topnav" aria-label="Dashboard sections">
@@ -114,15 +121,15 @@ export default function App() {
           </nav>
 
           <div className="topbar-action">
-            <button type="button" className="btn btn-primary" onClick={handleTriggerUpload}>
-              Load CSV Files
+            <button type="button" className="btn btn-secondary" onClick={handleDataSources}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg> Data sources
             </button>
           </div>
         </div>
       </header>
 
-      <main className="main-container">
-        <div className="context-header">
+      <main className={`main-container ${activeSection === 'overview' ? 'main-overview' : ''}`}>
+        {activeSection === 'overview' ? <div className="replay-context"><span>Workspace / <strong>Overview</strong></span><span className="replay-context-status"><i/>Historical replay · {readyCount}/{DATASET_SPECS.length} datasets</span></div> : <div className="context-header">
           <div>
             <p className="context-kicker">
               Historical Replay Analytics · Offline Batch Evaluation (Not Live Monitoring)
@@ -149,8 +156,9 @@ export default function App() {
               {isReloading ? 'Reloading...' : 'Reload public/data'}
             </button>
           </div>
-        </div>
+        </div>}
 
+        <div key={activeSection} className="premium-page">
         {activeSection === 'overview' && (
           <OverviewSection
             datasets={datasets}
@@ -183,6 +191,7 @@ export default function App() {
             onTriggerUpload={handleTriggerUpload}
           />
         )}
+        </div>
       </main>
 
       <footer className="app-footer">
